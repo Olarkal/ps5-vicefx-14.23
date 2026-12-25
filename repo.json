@@ -1,21 +1,21 @@
 {
-  "name": "ViceFX (windystrife)",
+  "name": "ViceFX FW 14.23 (Olarkal)",
   "icons_url": "icons.json",
   "payloads": [
     {
-      "id": "ps5-mvfg-fsr4",
-      "name": "ViceFX for GTA VI",
-      "filename": "ps5-vicefx-1.1.2.elf",
-      "url": "https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.2/ps5-vicefx-1.1.2.elf",
-      "description": "ViceFX 1.1.2 for GTA VI 01.003.001 (PPSA38500, PPSA01547) and 01.002.001 (PPSA38500): FSR4 upscaling (FSR4-SOLIZ / FSR 4.1.2), frame generation (MOTION / FSR3 / LSFG), WINDYFILM / WINDYLIGHTING film and lens menus, glossy cars, trainer, built on Swordpdf's ps5-mvfg. Send it once per jailbreak: it stays in the background and loads ViceFX at every launch of the game, also after you close and restart it, until the console restarts. Menu: L1 + R1 + touchpad. / ViceFX 1.1.2 cho GTA VI 01.003.001 (PPSA38500, PPSA01547) va 01.002.001 (PPSA38500): FSR4 nang do phan giai, tao khung hinh (MOTION / FSR3 / LSFG), menu film va ong kinh WINDYFILM / WINDYLIGHTING, xe bong, trainer, dua tren ps5-mvfg cua Swordpdf. Gui mot lan moi lan jailbreak: payload o nen va nap ViceFX moi lan mo game, ke ca sau khi dong game roi mo lai, toi khi khoi dong lai may. Menu: L1 + R1 + touchpad.",
-      "version": "2026.12.24-1.1.2",
-      "last_update": "2026-12-24",
+      "id": "ps5-vicefx-fw1423",
+      "name": "ViceFX for GTA VI (FW 14.23)",
+      "filename": "ps5-vicefx-1.1.3-test1-fw14.23-rebuilt.elf",
+      "url": "https://github.com/Olarkal/ps5-vicefx-14.23/releases/download/v1.1.3-test1-fw14.23/ps5-vicefx-1.1.3-test1-fw14.23-rebuilt.elf",
+      "description": "Experimental ViceFX 1.1.3-test1 with the updated PS5 Payload SDK and rebuilt launcher and embedded payload. Tested on PS5 Slim, firmware 14.23, GTA VI PPSA01547 01.003.001: FSR3 x2 frame generation and FSR4-SOLIZ upscaling. Send once per jailbreak with the game closed. Menu: L1 + R1 + touchpad. Do not run ViceTuner simultaneously. Other consoles and firmware versions are not verified.",
+      "version": "2026.12.25-1.1.3-test1-fw14.23",
+      "last_update": "2026-12-25",
       "category": "Game Patches",
-      "checksum": "cf5eff9bae0304ed0cdcc5754f220e74360007a3027e7c26048a41e4bbafe461",
-      "author": "windystrife (ps5-mvfg by Swordpdf)",
+      "checksum": "ccbed57fc4fc806b98f196f96bd6d4607d4e646bb87733a8e7e8ca491086c9d4",
+      "author": "windystrife (ps5-mvfg by Swordpdf), FW 14.23 fork by Olarkal",
       "icon_key": "ps5-mvfg-fsr4",
-      "details_url": "https://raw.githubusercontent.com/windystrife/ps5-vicefx/main/README.md",
-      "source": "https://github.com/windystrife/ps5-vicefx"
+      "details_url": "https://raw.githubusercontent.com/Olarkal/ps5-vicefx-14.23/main/README.md",
+      "source": "https://github.com/Olarkal/ps5-vicefx-14.23"
     }
   ]
 }
