@@ -1,3 +1,13 @@
+## Experimental PS5 firmware 14.23 fork
+
+This fork preserves the original ViceFX project and its credits. It applies
+the upstream v1.1.3-test1 source fix and provides a separate firmware 14.23
+compatibility build. See [14.23 build and testing instructions](toolchain/fw1423/README.md)
+for the exact 14.23-only hotfix and the experimental loader rebuild with the
+updated SDK. Do not interpret the SDK update as confirmation of all features
+on FW 14.23. The documentation below and its original download links describe
+the upstream release.
+
 <p align="right"><b>English</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="docs/guide/user-guide.pdf">PDF guide</a></p>
 
 <p align="center">

@@ -1,3 +1,7 @@
+## Firmware 14.23 loader build (this fork)
+
+See [the dedicated build notes](toolchain/fw1423/README.md). The dedicated workflow rebuilds the two payload launchers with a pinned SDK, retaining the original graphics module. The upstream full-module instructions below remain unchanged.
+
 # Building ps5-mvfg
 
 This is research code for a jailbroken PS5. There is no one-command build: the payload links a PS5 Vulkan driver
