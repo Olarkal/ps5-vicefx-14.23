@@ -1,0 +1,71 @@
+name: ViceFX FW 14.23 compatibility
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-fw1423.yml'
+      - 'toolchain/fw1423/**'
+      - 'native/one/**'
+      - 'native/auto/**'
+      - 'native/m3b3/**'
+      - 'native/m2r/**'
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM_URL: https://github.com/windystrife/ps5-vicefx/releases/download/v1.1.3-test1/ps5-vicefx-1.1.3-test1.elf
+
+jobs:
+  hotfix:
+    name: Reproduce exact FW 14.23-only hotfix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download pinned upstream ELF
+        run: curl --fail --location --retry 3 "$UPSTREAM_URL" -o "$RUNNER_TEMP/upstream.elf"
+      - name: Verify original and reproduce the two-byte hotfix
+        run: |
+          mkdir -p dist/hotfix
+          python3 toolchain/fw1423/compat.py hotfix "$RUNNER_TEMP/upstream.elf" dist/hotfix/ps5-vicefx-1.1.3-test1-fw14.23.elf
+          cd dist/hotfix
+          sha256sum ps5-vicefx-1.1.3-test1-fw14.23.elf > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vicefx-fw14.23-hotfix
+          path: dist/hotfix/
+          if-no-files-found: error
+
+  rebuild:
+    name: Rebuild both launchers with the 14.23 SDK (experimental)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDK build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 llvm-18 llvm-18-dev lld-18 make gcc g++ binutils unzip zlib1g-dev
+      - name: Check the upstream test1 source patch
+        run: |
+          git apply --reverse --check toolchain/fw1423/vendor/fix-33.diff
+          bash native/one/tests/run_game_build_test.sh
+      - name: Prepare exact SDK source
+        run: |
+          echo '8689121f887d525f7e151662a87f0a1890fc05206630da3d6153eddfcaa8953d  toolchain/fw1423/vendor/sdk-dfcd88c.zip' | sha256sum -c -
+          unzip -q toolchain/fw1423/vendor/sdk-dfcd88c.zip -d "$RUNNER_TEMP"
+      - name: Download pinned upstream ELF (for its original in-game module)
+        run: curl --fail --location --retry 3 "$UPSTREAM_URL" -o "$RUNNER_TEMP/upstream.elf"
+      - name: Rebuild loader and resident launcher; verify graphics module
+        env:
+          LLVM_CONFIG: llvm-config-18
+        run: |
+          bash toolchain/fw1423/rebuild.sh "$RUNNER_TEMP/upstream.elf" "$RUNNER_TEMP/sdk-master" dist/rebuilt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vicefx-fw14.23-rebuilt-experimental
+          path: dist/rebuilt/
+          if-no-files-found: error
